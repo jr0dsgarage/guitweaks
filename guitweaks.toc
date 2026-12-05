@@ -18,6 +18,7 @@ DamageNumbers.lua
 SelfCombatText.lua
 ChatTweaks.lua
 Nameplates.lua
+EnemyNames.lua
 ArmorSetHighlight.lua
 RaidPartyFrames.lua
 BackgroundPanel.lua

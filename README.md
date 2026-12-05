@@ -37,6 +37,7 @@ Quality-of-life UI tweaks for World of Warcraft. Type `/guit` in game to open th
 
 - Movable speed panel that displays your current movement speed in real time, with customizable font, background, and border.
 - Readable names above friendly players' simplified nameplates, with optional title, guild and class colors, and a friendly nameplate size.
+- Red names on hostile nameplates and yellow on neutral ones, in colors you choose.
 - A colored background panel to size and place anywhere.
 
 ## In Progress

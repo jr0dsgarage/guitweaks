@@ -104,6 +104,12 @@ local DEFAULTS = {
     nameplateFriendlyNameOffsetX = 0,
     nameplateFriendlyNameOffsetY = 10,
     nameplateFriendlyNameJustify = "CENTER",
+
+    -- Enemy nameplate names (EnemyNames.lua)
+    nameplateHostileNamesEnabled = false,
+    nameplateHostileNameColor = { r = 1, g = 0, b = 0, a = 1 },
+    nameplateNeutralNamesEnabled = false,
+    nameplateNeutralNameColor = { r = 1, g = 1, b = 0, a = 1 },
 }
 addon.defaults = DEFAULTS
 
@@ -152,6 +158,7 @@ local TWEAKS = {
     "UpdateChatTweaks",
     "UpdateBackgroundPanel",
     "UpdateFriendlyClassColor", -- also draws the friendly names
+    "UpdateEnemyNames",
 }
 
 function addon:ApplyTweaks()

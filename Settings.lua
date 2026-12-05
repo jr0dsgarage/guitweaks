@@ -961,6 +961,24 @@ local function BuildNameplatePage(page)
     }, "nameplateFriendlyNameJustify", ApplyNames)
     justifyDropdown:SetPoint("TOPLEFT", justifyLabel, "BOTTOMLEFT", 0, -2)
     W.AttachHover(justifyDropdown, { top = justifyLabel, body = "Which edge of the name area friendly names line up against." })
+
+    -- Enemy names
+    section, title = CreateSection(page, "Enemy Names", "Color the names on hostile and neutral nameplates.", 110)
+    local function ApplyEnemyNames() addon:UpdateEnemyNames() end
+
+    -- The swatches line up in a column right of the checkbox labels
+    local hostile = CreateDBCheckbox(section, "Color Hostile Names", "nameplateHostileNamesEnabled",
+        "Colors the names of hostile units, and of neutral ones that are fighting you. Names stay grey on mobs someone else has tagged and on dead mobs.",
+        ApplyEnemyNames)
+    hostile:SetPoint("TOPLEFT", title, "BOTTOMLEFT", 0, -10)
+    local hostileColor = CreateColorSwatch(section, "Color", "nameplateHostileNameColor", ApplyEnemyNames)
+    hostileColor:SetPoint("LEFT", hostile, "LEFT", 220, 0)
+
+    local neutral = CreateDBCheckbox(section, "Color Neutral Names", "nameplateNeutralNamesEnabled",
+        "Colors the names of neutral units that aren't fighting you.", ApplyEnemyNames)
+    neutral:SetPoint("TOPLEFT", hostile, "BOTTOMLEFT", 0, -4)
+    local neutralColor = CreateColorSwatch(section, "Color", "nameplateNeutralNameColor", ApplyEnemyNames)
+    neutralColor:SetPoint("LEFT", neutral, "LEFT", 220, 0)
 end
 
 -- ============================================================================
@@ -1088,7 +1106,7 @@ local PAGES = {
     { id = "speed", title = "Speed Panel Tweaks", description = "Configure movement speed display options.", build = BuildSpeedPage },
     { id = "cooldowns", title = "Cooldown Tweaks", description = "Configure cooldown display options.", build = BuildCooldownPage },
     { id = "combattext", title = "Combat Text Tweaks", description = "Adjust where damage numbers and your own scrolling combat text appear.", build = BuildCombatTextPage },
-    { id = "nameplates", title = "Nameplate Tweaks", description = "Configure friendly nameplate appearance.", build = BuildNameplatePage },
+    { id = "nameplates", title = "Nameplate Tweaks", description = "Configure nameplate appearance.", build = BuildNameplatePage },
     { id = "background", title = "Background Panel Tweaks", description = "Background panel and visual backdrop options.", build = BuildBackgroundPage },
 }
 
